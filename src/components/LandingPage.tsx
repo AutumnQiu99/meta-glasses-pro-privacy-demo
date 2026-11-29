@@ -23,21 +23,14 @@ export function LandingPage({ scenarios, onSelect }: Props) {
       <header className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <div className="flex items-center gap-2 text-sm tracking-[0.22em] uppercase text-[#d9c7a3]">
           <Eye className="h-4 w-4" />
-          Lens & Limits
+          Making Meta Glasses Pro-Privacy
         </div>
         <p className="hidden text-xs text-[#b7b0a3] sm:block">17-200 privacy prototype · simulation only</p>
       </header>
 
       <main className="relative mx-auto max-w-6xl px-6 pb-16">
-        <section className="grid gap-10 pb-14 pt-4 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-          <div>
-            <p className="mb-3 text-xs tracking-[0.28em] uppercase text-[#e09a5a]">Meta AI glasses · privacy simulator</p>
-            <h1 className="font-display text-4xl leading-[1.08] text-[#f6f1e6] sm:text-6xl">
-              Record the world.
-              <span className="block italic text-[#e09a5a]">Ask who else is in it.</span>
-            </h1>
-          </div>
-          <p className="max-w-md text-[15px] leading-relaxed text-[#c8c0b3]">
+        <section className="grid gap-10 pb-14 pt-4 lg:items-end">
+          <p className="text-[15px] leading-relaxed text-[#c8c0b3]">
             Wearable cameras are convenient. Bystanders still have privacy rights. This prototype walks through six
             first-person scenes and shows how context — GPS, computer vision, and spoken consent — could change what
             gets saved.

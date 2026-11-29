@@ -1,4 +1,4 @@
-# Lens & Limits — Meta AI Glasses Privacy Simulator
+# Making Meta Glasses Pro-Privacy
 
 Interactive web prototype that simulates wearing Meta AI glasses and recording in six real-world scenarios. It explores the tension between wearable recording convenience and the privacy of people who may be recorded without knowing.
 
