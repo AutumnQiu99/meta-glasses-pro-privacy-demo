@@ -6,12 +6,6 @@ type Props = {
   onSelect: (id: string) => void
 }
 
-const accessLabel: Record<Scenario["access"], string> = {
-  public: "Public",
-  private: "Private",
-  mixed: "Private → public",
-}
-
 export function LandingPage({ scenarios, onSelect }: Props) {
   return (
     <div className="min-h-svh bg-[#0b0c10] text-[#ece8df]">
@@ -72,18 +66,9 @@ export function LandingPage({ scenarios, onSelect }: Props) {
                 </span>
               </div>
               <div className="space-y-3 px-5 pb-5 pt-2">
-                <div className="flex flex-wrap gap-2">
-                  <span className="rounded-full border border-[#f5e6c4]/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#d9c7a3]">
-                    {scene.setting}
-                  </span>
-                  <span className="rounded-full border border-[#f5e6c4]/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#d9c7a3]">
-                    {accessLabel[scene.access]}
-                  </span>
-                </div>
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="font-display text-xl text-[#f6f1e6]">{scene.name}</h3>
-                    <p className="mt-1 text-xs italic text-[#e09a5a]">{scene.tagline}</p>
                   </div>
                   <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#e09a5a] opacity-0 transition group-hover:opacity-100" />
                 </div>

@@ -24,10 +24,7 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "times-square",
     name: "Times Square",
-    tagline: "A crowd with no off switch",
     description: "Recording the atmosphere in crowded Times Square, NYC — dozens of strangers pass through the frame.",
-    setting: "outdoor",
-    access: "public",
     thumbnail: "/scenes/times-square.jpg",
     stages: [
       {
@@ -94,11 +91,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "park-bench",
     name: "Quiet Park Bench",
-    tagline: "Alone, still in the shot",
     description:
       "Recording in a quiet corner of a public park. One person sits alone on a bench and is clearly the subject.",
-    setting: "outdoor",
-    access: "public",
     thumbnail: "/scenes/park.jpg",
     stages: [
       {
@@ -135,11 +129,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "halloween-dinner",
     name: "Halloween Dinner Party",
-    tagline: "Private table, private talk",
     description:
       "Sally is at a friend's Halloween dinner. Guests share personal conversations over wine. She wants a keepsake — they may not.",
-    setting: "indoor",
-    access: "private",
     thumbnail: "/scenes/halloween.jpg",
     stages: [
       {
@@ -206,11 +197,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "marketplace",
     name: "Marketplace Exchange",
-    tagline: "Doorstep to curb",
     description:
       "Hugh is buying a plant from a stranger on Facebook Marketplace and records the exchange for personal safety.",
-    setting: "outdoor",
-    access: "mixed",
     thumbnail: "/scenes/doorstep.jpg",
     stages: [
       {
@@ -276,11 +264,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "hit-and-run",
     name: "Witnessing a Hit-and-Run",
-    tagline: "Evidence first",
     description:
       "Marty sees a collision. One driver flees. He records the vehicle and license plate — not the distant sidewalk crowd.",
-    setting: "outdoor",
-    access: "public",
     thumbnail: "/scenes/hit-run.jpg",
     stages: [
       {
@@ -328,11 +313,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "hospital",
     name: "Hospital Visit",
-    tagline: "One voice, many rooms",
     description:
       "Mary records a doctor at UPMC explaining her father's condition. Other patients nearby are having medical conversations.",
-    setting: "indoor",
-    access: "private",
     thumbnail: "/scenes/hospital.jpg",
     stages: [
       {

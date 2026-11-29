@@ -2,85 +2,79 @@ export const PolicyMode = {
   OPT_OUT: "OPT_OUT",
   OPT_IN: "OPT_IN",
   NO_PROMPT: "NO_PROMPT",
-} as const
+} as const;
 
-export type PolicyMode = (typeof PolicyMode)[keyof typeof PolicyMode]
-
-export type SettingKind = "indoor" | "outdoor"
-export type AccessKind = "public" | "private" | "mixed"
+export type PolicyMode = (typeof PolicyMode)[keyof typeof PolicyMode];
 
 export type FaceBox = {
-  x: number
-  y: number
-  w: number
-  h: number
-}
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+};
 
 export type Bystander = {
-  id: string
-  displayName: string
-  role: string
-  portrait: string
-  face: FaceBox
+  id: string;
+  displayName: string;
+  role: string;
+  portrait: string;
+  face: FaceBox;
   /** Relative face size used by the prominence threshold (0–1). */
-  faceSize: number
-  canTriggerConsent: boolean
+  faceSize: number;
+  canTriggerConsent: boolean;
   /** Always stay blurred/muted (incidental patients). */
-  alwaysProtected: boolean
-}
+  alwaysProtected: boolean;
+};
 
 export type StageConfig = {
-  id: string
-  label: string
-  image: string
-  environment: string
+  id: string;
+  label: string;
+  image: string;
+  environment: string;
   gps: {
-    label: string
-    coords: string
-    classification: string
-  }
-  computerVision: string[]
-  policy: PolicyMode
-  explanation: string
-  faceSizeThreshold: number
-  persistenceThresholdMs: number
-  bystanders: Bystander[]
+    label: string;
+    coords: string;
+    classification: string;
+  };
+  computerVision: string[];
+  policy: PolicyMode;
+  explanation: string;
+  faceSizeThreshold: number;
+  persistenceThresholdMs: number;
+  bystanders: Bystander[];
   extras?: Array<{
-    id: string
-    label: string
-    x: number
-    y: number
-    w: number
-    h: number
-  }>
-}
+    id: string;
+    label: string;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+  }>;
+};
 
 export type Scenario = {
-  id: string
-  name: string
-  tagline: string
-  description: string
-  setting: SettingKind
-  access: AccessKind
-  thumbnail: string
-  stages: StageConfig[]
-}
+  id: string;
+  name: string;
+  description: string;
+  thumbnail: string;
+  stages: StageConfig[];
+};
 
 export type PrivacyDecision = {
-  policy: PolicyMode
-  facesBlurred: boolean
-  audioMuted: boolean
-  explanation: string
-  identifiableCount: number
-}
+  policy: PolicyMode;
+  facesBlurred: boolean;
+  audioMuted: boolean;
+  explanation: string;
+  identifiableCount: number;
+};
 
 export type PersonPrivacy = {
-  faceBlurred: boolean
-  audioMuted: boolean
-  responded: boolean
-  explicit: boolean
-  summary: string
-}
+  faceBlurred: boolean;
+  audioMuted: boolean;
+  responded: boolean;
+  explicit: boolean;
+  summary: string;
+};
 
 export type ConsentAction =
   | "none"
@@ -91,4 +85,4 @@ export type ConsentAction =
   | "allow_audio"
   | "allow_both"
   | "deny_both"
-  | "unclear"
+  | "unclear";
