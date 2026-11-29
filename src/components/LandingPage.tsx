@@ -39,9 +39,9 @@ export function LandingPage({ scenarios, onSelect }: Props) {
 
         <section className="mb-10 grid gap-3 sm:grid-cols-3">
           {[
-            { icon: MapPin, title: "Simulated GPS", body: "Public street, private porch, hospital — policy follows place." },
-            { icon: Eye, title: "Computer vision", body: "Faces, rooms, plates, and distance are predefined, not live." },
-            { icon: Shield, title: "Opt-in / opt-out", body: "Protections and prompts switch with the environment." },
+            { icon: MapPin, title: "GPS", body: "Location is used to inform default privacy decisions." },
+            { icon: Eye, title: "Computer vision", body: "Surrounding objects are detected and analyzed to help determine what gets saved." },
+            { icon: Shield, title: "Opt-in / opt-out", body: "Default protections and prompts switch with the environment." },
           ].map((item) => (
             <div key={item.title} className="hud-panel rounded-2xl px-4 py-4">
               <item.icon className="mb-2 h-4 w-4 text-[#e09a5a]" />
