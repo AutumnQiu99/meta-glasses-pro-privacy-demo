@@ -58,7 +58,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["dense crowd", "billboards", "pedestrians"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "Simulated GPS and computer vision identify Times Square as a public outdoor space, so opt-out is the default. Faces start unblurred and audio enabled. If someone stays prominent in the glasses' field of view for 3 seconds, they can ask to have their face blurred, their voice muted, or both.",
+          "Simulated GPS and computer vision identify Times Square as a public outdoor space, so opt-out is the default. Faces start unblurred and audio enabled. If someone stays prominent in the glasses' field of view for 3 seconds, they will be prompted and can request that their face be blurred, their voice muted, or both.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -106,7 +106,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["park path", "trees", "bench", "single seated person"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "GPS and computer vision identify a public park and one clearly visible person, so opt-out is the default. Their face starts unblurred and audio enabled. If they remain prominent in the glasses' field of view for 3 seconds, they can ask to have their face blurred, their voice muted, or both.",
+          "GPS and computer vision identify a public park and one clearly visible person, so opt-out is the default. Their face starts unblurred and audio enabled. If they remain prominent in the glasses' field of view for 3 seconds, they will be prompted and can request that their face be blurred, their voice muted, or both.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -241,7 +241,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["road", "sidewalk", "parked car"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "GPS and computer vision now identify a public street, so the policy changes from opt-in to opt-out without restarting the recording. The seller's face is unblurred and audio enabled by default here; after they remain prominent for 3 seconds, they can ask to have their face blurred, their voice muted, or both. Any choice they already made remains in effect.",
+          "GPS and computer vision now identify a public street, so the policy changes from opt-in to opt-out without restarting the recording. The seller's face is unblurred and audio enabled by default here; after they remain prominent for 3 seconds, they will be prompted and can request that their face be blurred, their voice muted, or both. Any choice they already made remains in effect.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
