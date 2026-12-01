@@ -333,6 +333,11 @@ export function GlassesSim({ scenario, onStop, onBack }: Props) {
       ) : null}
 
       <footer className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-3 pb-4 pt-6">
+        {!recording ? (
+          <p className="rounded-full bg-black/55 px-3 py-1.5 text-[11px] text-[#f6f1e6]">
+            Click the recording button to start. Click again to stop and review.
+          </p>
+        ) : null}
         <button
           type="button"
           onClick={toggleRecord}

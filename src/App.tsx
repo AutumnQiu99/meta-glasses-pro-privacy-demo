@@ -2,10 +2,11 @@ import { useMemo, useState } from "react"
 import { GlassesSim } from "./components/GlassesSim"
 import { LandingPage } from "./components/LandingPage"
 import { RecordingPreview } from "./components/RecordingPreview"
-import { SCENARIOS } from "./scenarios"
+import { ScenarioIntro } from "./components/ScenarioIntro"
+import { SCENARIOS, SCENARIO_JOURNEYS } from "./scenarios"
 import type { PersonPrivacy, PrivacyDecision } from "./types"
 
-type Screen = "menu" | "sim" | "preview"
+type Screen = "menu" | "intro" | "sim" | "preview"
 
 function formatTime(ms: number) {
   const s = Math.floor(ms / 1000)
@@ -31,10 +32,10 @@ export default function App() {
     return (
       <LandingPage
         scenarios={SCENARIOS}
+        journeys={SCENARIO_JOURNEYS}
         onSelect={(id) => {
           setScenarioId(id)
-          setScreen("sim")
-          setSimKey((n) => n + 1)
+          setScreen("intro")
         }}
       />
     )
@@ -44,9 +45,33 @@ export default function App() {
     return (
       <LandingPage
         scenarios={SCENARIOS}
+        journeys={SCENARIO_JOURNEYS}
         onSelect={(id) => {
           setScenarioId(id)
+          setScreen("intro")
+        }}
+      />
+    )
+  }
+
+  const journey = SCENARIO_JOURNEYS.find((item) => item.scenarioIds.includes(scenario.id))
+  const chapter = journey?.scenarioIds.indexOf(scenario.id) ?? -1
+  const nextScenarioId = journey?.scenarioIds[chapter + 1]
+  const nextScenario = SCENARIOS.find((item) => item.id === nextScenarioId)
+
+  if (screen === "intro") {
+    return (
+      <ScenarioIntro
+        scenario={scenario}
+        journey={journey}
+        chapter={chapter + 1}
+        onStart={() => {
           setScreen("sim")
+          setSimKey((n) => n + 1)
+        }}
+        onBack={() => {
+          setScreen("menu")
+          setScenarioId(null)
         }}
       />
     )
@@ -64,6 +89,12 @@ export default function App() {
         onRestart={() => {
           setScreen("sim")
           setSimKey((n) => n + 1)
+        }}
+        nextScenario={nextScenario}
+        onContinue={() => {
+          if (!nextScenario) return
+          setScenarioId(nextScenario.id)
+          setScreen("intro")
         }}
         onMenu={() => {
           setScreen("menu")

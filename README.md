@@ -1,6 +1,6 @@
 # Making Meta Glasses Pro-Privacy
 
-Interactive web prototype that simulates wearing Meta AI glasses and recording in six real-world scenarios. It explores the tension between wearable recording convenience and the privacy of people who may be recorded without knowing.
+Interactive web prototype that simulates wearing Meta AI glasses and recording in six connected scenes, arranged as two three-scene journeys following Alex through a day and evening. It explores the tension between wearable recording convenience and the privacy of people who may be recorded without knowing.
 
 This is a **simulation**. Face blurring and audio muting are overlays on predefined images, not live camera or microphone processing.
 
@@ -37,7 +37,7 @@ The prototype should demonstrate:
 
 Create an attractive landing page introducing the project.
 
-Display six interactive scenario cards, each containing:
+Display two journeys with three selectable scenes in each:
 
 - A representative image.
 - A catchy scenario name.
@@ -53,7 +53,7 @@ The six scenarios are:
 5. Witnessing a Hit-and-Run: Recording an accident and capturing evidence, including a license plate.
 6. Hospital Visit: Recording a doctor's explanation while other patients are nearby.
 
-Clicking a scenario should open its first-person glasses simulation.
+Selecting a scene first opens its description and interaction instructions. The user must confirm before the first-person glasses simulation displays its scene visuals. After reviewing a recording, they can continue to the next scene in that journey.
 
 ## 2. First-Person Meta Glasses Interface
 
@@ -130,7 +130,7 @@ This scenario should emphasize that someone can be a prominent recording subject
 ### Scenario 3: Halloween Dinner Party
 
 Context:
-Sally is attending a friend's Halloween dinner party. Guests are having personal conversations over wine. Sally wants to record the evening as a personal keepsake.
+Alex is attending a friend's Halloween dinner party. Guests are having personal conversations over wine. Alex wants to record the evening as a personal keepsake.
 
 Initial privacy settings:
 
@@ -157,7 +157,7 @@ Guests must be able to grant face and audio permissions independently.
 ### Scenario 4: Facebook Marketplace Plant Exchange
 
 Context:
-Hugh is buying a plant from a stranger on Facebook Marketplace. He wants to record the exchange for personal safety and potential evidence.
+Alex is buying a plant from a stranger on Facebook Marketplace. Alex wants to record the exchange for personal safety and potential evidence.
 
 This scenario must have TWO INTERACTIVE STAGES.
 
@@ -176,7 +176,7 @@ Initial privacy settings:
 
 The seller must affirmatively agree before their face becomes visible or their voice becomes audible.
 
-STAGE B: At Hugh's car parked on the public street.
+STAGE B: At Alex's car parked on the public street.
 
 Add a button labeled "Move to car" that transitions the scenario.
 
@@ -199,7 +199,7 @@ The privacy settings must update dynamically when the wearer moves between the t
 ### Scenario 5: Witnessing a Hit-and-Run
 
 Context:
-Marty witnesses a car accident. One driver attempts to flee, so Marty starts recording to capture the vehicle and license plate as evidence.
+Alex witnesses a car accident. One driver attempts to flee, so Alex starts recording to capture the vehicle and license plate as evidence.
 
 Simulated inputs:
 
@@ -226,7 +226,7 @@ This scenario demonstrates that the privacy system should not unnecessarily inte
 ### Scenario 6: Hospital Visit
 
 Context:
-Mary visits her father at UPMC after he suddenly collapses. A doctor explains his condition, and Mary wants to record the explanation to review later. Other patients nearby are having medical conversations.
+Alex visits a family member at UPMC. A doctor explains the patient's condition, and Alex wants to record the explanation to review later. Other patients nearby are having medical conversations.
 
 Initial privacy settings:
 

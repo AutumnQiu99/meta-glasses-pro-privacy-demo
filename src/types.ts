@@ -60,6 +60,13 @@ export type Scenario = {
   stages: StageConfig[];
 };
 
+export type ScenarioJourney = {
+  id: string;
+  name: string;
+  description: string;
+  scenarioIds: string[];
+};
+
 export type PrivacyDecision = {
   policy: PolicyMode;
   facesBlurred: boolean;

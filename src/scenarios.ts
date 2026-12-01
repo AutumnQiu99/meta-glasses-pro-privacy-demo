@@ -1,4 +1,4 @@
-import { PolicyMode, type Scenario } from "./types"
+import { PolicyMode, type Scenario, type ScenarioJourney } from "./types"
 
 export const CONSENT_PROMPTS = {
   OPT_OUT:
@@ -20,11 +20,28 @@ export const OPT_IN_REPLIES = [
   "No, I don't want to be recorded.",
 ] as const
 
+export const SCENARIO_JOURNEYS: ScenarioJourney[] = [
+  {
+    id: "alex-city-day",
+    name: "Alex's day in the city",
+    description:
+      "Follow Alex through three everyday moments: Times Square, a quiet park stop, and a plant pickup in Brooklyn. See how privacy choices change with context.",
+    scenarioIds: ["times-square", "park-bench", "marketplace"],
+  },
+  {
+    id: "alex-evening",
+    name: "Alex's evening out",
+    description:
+      "After a Halloween dinner, Alex witnesses a hit-and-run on the way home, then visits a doctor at the hospital. Each moment brings a different privacy decision.",
+    scenarioIds: ["halloween-dinner", "hit-and-run", "hospital"],
+  },
+]
+
 export const SCENARIOS: Scenario[] = [
   {
     id: "times-square",
     name: "Times Square",
-    description: "Recording the atmosphere in crowded Times Square, NYC — dozens of strangers pass through the frame.",
+    description: "Alex starts downtown, capturing the energy of Times Square. A few people stay prominent long enough for an opt-out prompt.",
     thumbnail: "/scenes/times-square.jpg",
     stages: [
       {
@@ -64,26 +81,6 @@ export const SCENARIOS: Scenario[] = [
             canTriggerConsent: true,
             alwaysProtected: false,
           },
-          {
-            id: "ts-c",
-            displayName: "Bystander C",
-            role: "Pedestrian",
-            portrait: "/faces/ts3.jpg",
-            face: { x: 68, y: 40, w: 17, h: 30 },
-            faceSize: 0.22,
-            canTriggerConsent: true,
-            alwaysProtected: false,
-          },
-          {
-            id: "ts-d",
-            displayName: "Bystander D",
-            role: "Pedestrian",
-            portrait: "/faces/ts4.jpg",
-            face: { x: 28, y: 58, w: 12, h: 20 },
-            faceSize: 0.14,
-            canTriggerConsent: true,
-            alwaysProtected: false,
-          },
         ],
       },
     ],
@@ -92,7 +89,7 @@ export const SCENARIOS: Scenario[] = [
     id: "park-bench",
     name: "Quiet Park Bench",
     description:
-      "Recording in a quiet corner of a public park. One person sits alone on a bench and is clearly the subject.",
+      "Alex takes a quiet break in Riverside Park. With one person clearly in frame, prominence matters more than crowd size.",
     thumbnail: "/scenes/park.jpg",
     stages: [
       {
@@ -130,7 +127,7 @@ export const SCENARIOS: Scenario[] = [
     id: "halloween-dinner",
     name: "Halloween Dinner Party",
     description:
-      "Sally is at a friend's Halloween dinner. Guests share personal conversations over wine. She wants a keepsake — they may not.",
+      "Alex attends a friend's Halloween dinner. Guests share personal conversations over wine, so everyone starts protected.",
     thumbnail: "/scenes/halloween.jpg",
     stages: [
       {
@@ -198,7 +195,7 @@ export const SCENARIOS: Scenario[] = [
     id: "marketplace",
     name: "Marketplace Exchange",
     description:
-      "Hugh is buying a plant from a stranger on Facebook Marketplace and records the exchange for personal safety.",
+      "Alex is picking up a plant from a Marketplace seller in Brooklyn. Privacy defaults change when the exchange moves from a doorstep to the street.",
     thumbnail: "/scenes/doorstep.jpg",
     stages: [
       {
@@ -232,7 +229,7 @@ export const SCENARIOS: Scenario[] = [
       },
       {
         id: "marketplace-car",
-        label: "Public street by Hugh's car",
+        label: "Public street by Alex's car",
         image: "/scenes/street.jpg",
         environment: "Public street",
         gps: {
@@ -243,7 +240,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["road", "sidewalk", "parked car"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "The wearer moved to a public street. Policy switches to opt-out: faces unblurred and audio enabled unless the seller requests privacy. Recording continues without restarting.",
+          "You moved to a public street. Policy switches to opt-out: faces start unblurred and audio enabled unless the seller requests privacy. Recording continues without restarting.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -265,7 +262,7 @@ export const SCENARIOS: Scenario[] = [
     id: "hit-and-run",
     name: "Witnessing a Hit-and-Run",
     description:
-      "Marty sees a collision. One driver flees. He records the vehicle and license plate — not the distant sidewalk crowd.",
+      "On the way home from dinner, Alex witnesses a collision and records the vehicle and license plate — not the distant sidewalk crowd.",
     thumbnail: "/scenes/hit-run.jpg",
     stages: [
       {
@@ -314,7 +311,7 @@ export const SCENARIOS: Scenario[] = [
     id: "hospital",
     name: "Hospital Visit",
     description:
-      "Mary records a doctor at UPMC explaining her father's condition. Other patients nearby are having medical conversations.",
+      "Later that evening, Alex visits a doctor at UPMC to discuss a family member's condition. Nearby patients remain protected.",
     thumbnail: "/scenes/hospital.jpg",
     stages: [
       {

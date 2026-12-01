@@ -9,6 +9,8 @@ type Props = {
   people: Record<string, PersonPrivacy>
   elapsedLabel: string
   onRestart: () => void
+  nextScenario: Scenario | undefined
+  onContinue: () => void
   onMenu: () => void
 }
 
@@ -19,6 +21,8 @@ export function RecordingPreview({
   people,
   elapsedLabel,
   onRestart,
+  nextScenario,
+  onContinue,
   onMenu,
 }: Props) {
   const list = stage.bystanders.map((b) => ({ bystander: b, state: people[b.id] }))
@@ -138,20 +142,29 @@ export function RecordingPreview({
             </ul>
           </div>
 
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <button
               type="button"
               onClick={onRestart}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#e09a5a] px-4 py-2.5 text-sm font-medium text-[#1a120c]"
+              className="inline-flex min-w-36 flex-1 items-center justify-center gap-2 rounded-full bg-[#e09a5a] px-4 py-2.5 text-sm font-medium text-[#1a120c]"
             >
               <RotateCcw className="h-4 w-4" /> Restart scenario
             </button>
+            {nextScenario ? (
+              <button
+                type="button"
+                onClick={onContinue}
+                className="min-w-36 flex-1 rounded-full border border-[#e09a5a]/60 px-4 py-2.5 text-sm text-[#f6f1e6] hover:bg-white/5"
+              >
+                Continue journey <span className="block text-[10px] text-[#b7b0a3]">Next: {nextScenario.name}</span>
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={onMenu}
-              className="flex-1 rounded-full border border-[#f5e6c4]/25 px-4 py-2.5 text-sm"
+              className="min-w-36 flex-1 rounded-full border border-[#f5e6c4]/25 px-4 py-2.5 text-sm"
             >
-              Scenario menu
+              Journey menu
             </button>
           </div>
         </aside>
