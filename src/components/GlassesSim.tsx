@@ -160,6 +160,7 @@ export function GlassesSim({ scenario, onStop, onBack }: Props) {
   const consentPerson = stage.bystanders.find((b) => b.id === consentId)
   const audio = audioHeadline(Object.values(people))
   const blur = blurHeadline(Object.values(people))
+  const faceStatus = blur === "off" ? "unblurred" : blur === "on" ? "blurred" : "mixed"
 
   function resolveConsent(action: ConsentAction) {
     if (!consentId) return
@@ -261,7 +262,7 @@ export function GlassesSim({ scenario, onStop, onBack }: Props) {
         </div>
       ))}
 
-      <header className="absolute left-4 right-4 top-4 z-10 flex items-start justify-between gap-3">
+      <header className="absolute left-4 right-4 top-4 z-10 flex flex-col items-start gap-2 sm:flex-row sm:justify-between">
         <div className="hud-panel rounded-2xl px-4 py-3">
           <div className="flex items-center gap-2 text-xs">
             {recording ? (
@@ -273,30 +274,38 @@ export function GlassesSim({ scenario, onStop, onBack }: Props) {
             )}
             <span className="font-mono text-lg text-[#f6f1e6]">{formatTime(elapsedMs)}</span>
           </div>
-          <p className="mt-1 flex items-center gap-1 text-[11px] text-[#d9c7a3]">
-            <MapPin className="h-3 w-3" /> {stage.gps.label}
-          </p>
-          <p className="font-mono text-[10px] text-[#8f887c]">{stage.gps.coords}</p>
         </div>
-        <div className="hud-panel max-w-xs rounded-2xl px-4 py-3 text-xs">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-[#e09a5a]">Computer vision</p>
-          <p className="mt-1 text-[#f6f1e6]">{stage.environment}</p>
-          <div className="mt-2 flex flex-wrap gap-1">
-            {stage.computerVision.map((tag) => (
-              <span key={tag} className="rounded-full bg-white/8 px-2 py-0.5 text-[10px]">
-                {tag}
-              </span>
-            ))}
+        <div className="grid w-full grid-cols-2 gap-2 text-xs sm:w-auto sm:max-w-[min(34rem,65vw)]">
+          <div className="hud-panel min-w-0 rounded-2xl px-3 py-3 sm:px-4">
+            <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] uppercase text-[#e09a5a]">
+              <MapPin className="h-3 w-3" /> GPS
+            </p>
+            <p className="mt-1 text-[#f6f1e6]">{stage.gps.label}</p>
+            <p className="mt-1 break-words font-mono text-[10px] text-[#8f887c]">{stage.gps.coords}</p>
+          </div>
+          <div className="hud-panel min-w-0 rounded-2xl px-3 py-3 sm:px-4">
+            <p className="text-[10px] tracking-[0.2em] uppercase text-[#e09a5a]">Computer vision</p>
+            <p className="mt-1 text-[#f6f1e6]">{stage.environment}</p>
+            <div className="mt-2 flex flex-wrap gap-1">
+              {stage.computerVision.map((tag) => (
+                <span key={tag} className="rounded-full bg-white/8 px-2 py-0.5 text-[10px]">
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </header>
 
-      <aside className="absolute right-4 top-36 z-10 w-52 space-y-2">
+      <aside className="absolute right-4 top-52 z-10 w-64 max-w-[calc(100%-2rem)] space-y-2 sm:top-36 sm:w-72">
+        <p className="hud-panel rounded-2xl px-3 py-3 text-xs leading-relaxed text-[#ece8df]">
+          {decision.explanation}
+        </p>
         <div className="hud-panel rounded-2xl px-3 py-3 text-xs">
           <p className="text-[10px] uppercase tracking-[0.18em] text-[#e09a5a]">Privacy</p>
           <p className="mt-1">{policyLabel(decision.policy)}</p>
           <p className="mt-2 flex items-center gap-1">
-            <ScanFace className="h-3.5 w-3.5" /> Faces {blur}
+            <ScanFace className="h-3.5 w-3.5" /> Faces {faceStatus}
           </p>
           <p className="mt-1 flex items-center gap-1">
             <AudioLines className="h-3.5 w-3.5" /> Audio {audio}
@@ -312,12 +321,6 @@ export function GlassesSim({ scenario, onStop, onBack }: Props) {
           </button>
         ) : null}
       </aside>
-
-      {!consentPerson ? (
-        <p className="hud-panel absolute bottom-28 left-4 right-4 z-10 mx-auto max-w-3xl rounded-2xl px-4 py-3 text-xs leading-relaxed text-[#ece8df] sm:bottom-32">
-          {decision.explanation}
-        </p>
-      ) : null}
 
       {consentPerson ? (
         <ConsentPanel
