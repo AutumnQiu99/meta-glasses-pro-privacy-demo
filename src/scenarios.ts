@@ -325,12 +325,7 @@ export const SCENARIOS: Scenario[] = [
           coords: "40.4418° N, 79.9610° W",
           classification: "Hospital / clinical facility",
         },
-        computerVision: [
-          "hospital room",
-          "medical equipment",
-          "doctor",
-          "nearby patients",
-        ],
+        computerVision: ["hospital room", "medical equipment", "doctor"],
         policy: PolicyMode.OPT_IN,
         explanation:
           "GPS and computer vision identify a hospital room with medical equipment and nearby patients, so opt-in privacy applies. Everyone's face starts blurred and audio muted. The doctor can separately agree to make their face visible, their voice audible, or both; nearby patients remain blurred and muted regardless.",
