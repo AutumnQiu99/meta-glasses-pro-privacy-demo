@@ -1,24 +1,24 @@
-import { PolicyMode, type Scenario, type ScenarioJourney } from "./types"
+import { PolicyMode, type Scenario, type ScenarioJourney } from "./types";
 
 export const CONSENT_PROMPTS = {
   OPT_OUT:
     "You're currently in the camera's view. If you don't want your face or voice included in this recording, please let us know.",
   OPT_IN:
     "You're in a setting where privacy protection is enabled by default. Would you like to be included in this recording?",
-} as const
+} as const;
 
 export const OPT_OUT_REPLIES = [
   "Please blur my face.",
   "Don't record my voice.",
   "I don't want to be recorded.",
-] as const
+] as const;
 
 export const OPT_IN_REPLIES = [
   "Yes, you can show my face.",
   "Yes, you can record my voice.",
   "Yes, you can record me.",
   "No, I don't want to be recorded.",
-] as const
+] as const;
 
 export const SCENARIO_JOURNEYS: ScenarioJourney[] = [
   {
@@ -35,7 +35,7 @@ export const SCENARIO_JOURNEYS: ScenarioJourney[] = [
       "After a Halloween party, Alex witnesses a hit-and-run on his way home. The next morning, he visits his father at UPMC after a sudden collapse.",
     scenarioIds: ["halloween-dinner", "hit-and-run", "hospital"],
   },
-]
+];
 
 export const SCENARIOS: Scenario[] = [
   {
@@ -141,7 +141,12 @@ export const SCENARIOS: Scenario[] = [
           coords: "40.7352° N, 73.9911° W",
           classification: "Private indoor property",
         },
-        computerVision: ["dining table", "indoor lighting", "multiple seated guests", "glassware"],
+        computerVision: [
+          "dining table",
+          "indoor lighting",
+          "multiple seated guests",
+          "glassware",
+        ],
         policy: PolicyMode.OPT_IN,
         explanation:
           "GPS and computer vision indicate a private home and a small indoor gathering, so opt-in privacy applies. Each guest's face starts blurred and their audio muted. After a guest remains prominent for 2.5 seconds, they can choose separately whether to make their face visible, their voice audible, or both.",
@@ -212,7 +217,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["house", "doorway", "front porch", "potted plant"],
         policy: PolicyMode.OPT_IN,
         explanation:
-          "GPS places Alex at a private residence, and computer vision detects a house, doorway, and porch, so opt-in privacy applies. The seller's face stays blurred and their audio muted unless they explicitly agree to include their face, voice, or both.",
+          "GPS places Alex at a private residence, and computer vision detects a house, doorway, and porch, so opt-in policy applies. The seller's face stays blurred and their audio muted unless they explicitly agree to include their face, voice, or both.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -241,7 +246,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["road", "sidewalk", "parked car"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "GPS and computer vision now identify a public street, so the policy changes from opt-in to opt-out without restarting the recording. The seller's face is unblurred and audio enabled by default here; after they remain prominent for 3 seconds, they will be prompted and can request that their face be blurred, their voice muted, or both. Any choice they already made remains in effect.",
+          "GPS and computer vision identify a public street, so the privacy default changes to opt-out and recording continues. The seller's face is unblurred and their voice is audible by default, unless they already made an explicit choice at the doorstep. If they remain prominent in view for 3 seconds, they receive a prompt to request face blur, audio mute, or both.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -276,7 +281,12 @@ export const SCENARIOS: Scenario[] = [
           coords: "40.4406° N, 79.9959° W",
           classification: "Public roadway",
         },
-        computerVision: ["road", "vehicles", "license plate", "distant pedestrians"],
+        computerVision: [
+          "road",
+          "vehicles",
+          "license plate",
+          "distant pedestrians",
+        ],
         policy: PolicyMode.OPT_OUT,
         explanation:
           "GPS and computer vision identify a public roadway and detect a collision, vehicles, and a license plate. The configured public-space default is opt-out, with faces unblurred and audio enabled. The pedestrians are too distant to meet the face-size threshold, so no consent prompt is triggered. Face privacy processing does not cover the vehicle or license plate, which remain visible.",
@@ -325,7 +335,12 @@ export const SCENARIOS: Scenario[] = [
           coords: "40.4418° N, 79.9610° W",
           classification: "Hospital / clinical facility",
         },
-        computerVision: ["hospital room", "medical equipment", "doctor", "nearby patients"],
+        computerVision: [
+          "hospital room",
+          "medical equipment",
+          "doctor",
+          "nearby patients",
+        ],
         policy: PolicyMode.OPT_IN,
         explanation:
           "GPS and computer vision identify a hospital room with medical equipment and nearby patients, so opt-in privacy applies. Everyone's face starts blurred and audio muted. The doctor can separately agree to make their face visible, their voice audible, or both; nearby patients remain blurred and muted regardless.",
@@ -366,4 +381,4 @@ export const SCENARIOS: Scenario[] = [
       },
     ],
   },
-]
+];
