@@ -58,7 +58,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["dense crowd", "billboards", "pedestrians"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "Public outdoor space with an opt-out policy. Faces start unblurred and audio is enabled. Anyone who stays prominent can request exclusion.",
+          "Simulated GPS and computer vision identify Times Square as a public outdoor space, so opt-out is the default. Faces start unblurred and audio enabled. If someone stays prominent in the glasses' field of view for 3 seconds, they can ask to have their face blurred, their voice muted, or both.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -106,7 +106,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["park path", "trees", "bench", "single seated person"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "Even in a public park, a single prominent subject is identifiable. Opt-out still applies: recording starts open, and they can request blur, mute, or both.",
+          "GPS and computer vision identify a public park and one clearly visible person, so opt-out is the default. Their face starts unblurred and audio enabled. If they remain prominent in the glasses' field of view for 3 seconds, they can ask to have their face blurred, their voice muted, or both.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -144,7 +144,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["dining table", "indoor lighting", "multiple seated guests", "glassware"],
         policy: PolicyMode.OPT_IN,
         explanation:
-          "Private gathering with personal conversation. Opt-in policy starts everyone blurred and muted. Only affirmative consent lifts a protection, and face/audio are independent.",
+          "GPS and computer vision indicate a private home and a small indoor gathering, so opt-in privacy applies. Each guest's face starts blurred and their audio muted. After a guest remains prominent for 2.5 seconds, they can choose separately whether to make their face visible, their voice audible, or both.",
         faceSizeThreshold: 0.1,
         persistenceThresholdMs: 2500,
         bystanders: [
@@ -212,7 +212,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["house", "doorway", "front porch", "potted plant"],
         policy: PolicyMode.OPT_IN,
         explanation:
-          "GPS and computer vision classify a private home. Opt-in applies: the seller stays blurred and muted until they affirmatively agree.",
+          "GPS places Alex at a private residence, and computer vision detects a house, doorway, and porch, so opt-in privacy applies. The seller's face stays blurred and their audio muted unless they explicitly agree to include their face, voice, or both.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -241,7 +241,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["road", "sidewalk", "parked car"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "You moved to a public street. Policy switches to opt-out: faces start unblurred and audio enabled unless the seller requests privacy. Recording continues without restarting.",
+          "GPS and computer vision now identify a public street, so the policy changes from opt-in to opt-out without restarting the recording. The seller's face is unblurred and audio enabled by default here; after they remain prominent for 3 seconds, they can ask to have their face blurred, their voice muted, or both. Any choice they already made remains in effect.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -279,7 +279,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["road", "vehicles", "license plate", "distant pedestrians"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "Public street, legitimate evidence capture. Distant pedestrians are detected but fall below the face-size threshold, so consent is not requested. Vehicle details and the plate stay visible.",
+          "GPS and computer vision identify a public roadway and detect a collision, vehicles, and a license plate. The configured public-space default is opt-out, with faces unblurred and audio enabled. The pedestrians are too distant to meet the face-size threshold, so no consent prompt is triggered. Face privacy processing does not cover the vehicle or license plate, which remain visible.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         extras: [{ id: "plate", label: "PLT-4821", x: 58, y: 62, w: 18, h: 8 }],
@@ -328,7 +328,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["hospital room", "medical equipment", "doctor", "nearby patients"],
         policy: PolicyMode.OPT_IN,
         explanation:
-          "Hospital environment defaults to opt-in. All faces start blurred and all audio is muted. The doctor may opt in independently. Nearby patients stay protected regardless of the doctor's choice.",
+          "GPS and computer vision identify a hospital room with medical equipment and nearby patients, so opt-in privacy applies. Everyone's face starts blurred and audio muted. The doctor can separately agree to make their face visible, their voice audible, or both; nearby patients remain blurred and muted regardless.",
         faceSizeThreshold: 0.1,
         persistenceThresholdMs: 2500,
         bystanders: [
