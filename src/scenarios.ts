@@ -23,16 +23,16 @@ export const OPT_IN_REPLIES = [
 export const SCENARIO_JOURNEYS: ScenarioJourney[] = [
   {
     id: "alex-city-day",
-    name: "Alex's day in the city",
+    name: "Alex's day in New York",
     description:
-      "Follow Alex through three everyday moments: Times Square, a quiet park stop, and a plant pickup in Brooklyn. See how privacy choices change with context.",
-    scenarioIds: ["times-square", "park-bench", "marketplace"],
+      "Alex films the energy of Times Square, picks up a plant from a seller in Brooklyn, then walks through Riverside Park after dark.",
+    scenarioIds: ["times-square", "marketplace", "park-bench"],
   },
   {
     id: "alex-evening",
-    name: "Alex's evening out",
+    name: "Alex's Halloween night and next morning",
     description:
-      "After a Halloween dinner, Alex witnesses a hit-and-run on the way home, then visits a doctor at the hospital. Each moment brings a different privacy decision.",
+      "After a Halloween party, Alex witnesses a hit-and-run on his way home. The next morning, he visits his father at UPMC after a sudden collapse.",
     scenarioIds: ["halloween-dinner", "hit-and-run", "hospital"],
   },
 ]
@@ -41,7 +41,8 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "times-square",
     name: "Times Square",
-    description: "Alex starts downtown, capturing the energy of Times Square. A few people stay prominent long enough for an opt-out prompt.",
+    description:
+      "Alex begins his day in Times Square, using his Meta glasses to capture the city's energy as he moves through the crowd.",
     thumbnail: "/scenes/times-square.jpg",
     stages: [
       {
@@ -54,7 +55,7 @@ export const SCENARIOS: Scenario[] = [
           coords: "40.7580° N, 73.9855° W",
           classification: "Public outdoor space",
         },
-        computerVision: ["dense crowd", "billboards", "pedestrians", "night lighting"],
+        computerVision: ["dense crowd", "billboards", "pedestrians"],
         policy: PolicyMode.OPT_OUT,
         explanation:
           "Public outdoor space with an opt-out policy. Faces start unblurred and audio is enabled. Anyone who stays prominent can request exclusion.",
@@ -89,7 +90,7 @@ export const SCENARIOS: Scenario[] = [
     id: "park-bench",
     name: "Quiet Park Bench",
     description:
-      "Alex takes a quiet break in Riverside Park. With one person clearly in frame, prominence matters more than crowd size.",
+      "After dark, Alex walks through a quiet stretch of Riverside Park and notices a woman sitting alone with headphones. He tries to start a conversation while recording, but she is not interested. As a creator who shares dating advice, Alex considers posting the clip, then questions whether the story can be told without exposing someone who did not choose to be part of his content.",
     thumbnail: "/scenes/park.jpg",
     stages: [
       {
@@ -127,7 +128,7 @@ export const SCENARIOS: Scenario[] = [
     id: "halloween-dinner",
     name: "Halloween Dinner Party",
     description:
-      "Alex attends a friend's Halloween dinner. Guests share personal conversations over wine, so everyone starts protected.",
+      "Alex goes to a friend's Halloween party. Over wine, he and his friends fall into a warm conversation that makes him sentimental. He decides to record a video on his Meta glasses as a keepsake to look back on later.",
     thumbnail: "/scenes/halloween.jpg",
     stages: [
       {
@@ -195,7 +196,7 @@ export const SCENARIOS: Scenario[] = [
     id: "marketplace",
     name: "Marketplace Exchange",
     description:
-      "Alex is picking up a plant from a Marketplace seller in Brooklyn. Privacy defaults change when the exchange moves from a doorstep to the street.",
+      "Alex meets a Marketplace seller at their Brooklyn home to pick up a plant. He wants a record of the exchange for personal safety, then walks back to his car parked on the street.",
     thumbnail: "/scenes/doorstep.jpg",
     stages: [
       {
@@ -262,7 +263,7 @@ export const SCENARIOS: Scenario[] = [
     id: "hit-and-run",
     name: "Witnessing a Hit-and-Run",
     description:
-      "On the way home from dinner, Alex witnesses a collision and records the vehicle and license plate — not the distant sidewalk crowd.",
+      "On his way home from the Halloween party, Alex witnesses a collision and sees one of the cars drive off. He records the vehicle and license plate to document what happened.",
     thumbnail: "/scenes/hit-run.jpg",
     stages: [
       {
@@ -311,7 +312,7 @@ export const SCENARIOS: Scenario[] = [
     id: "hospital",
     name: "Hospital Visit",
     description:
-      "Later that evening, Alex visits a doctor at UPMC to discuss a family member's condition. Nearby patients remain protected.",
+      "The next morning, Alex visits his father at UPMC after he suddenly collapsed. The doctor shares unfamiliar, overwhelming information, so Alex wants to record the explanation and review it later. Other patients nearby are having audible conversations with their doctors.",
     thumbnail: "/scenes/hospital.jpg",
     stages: [
       {
