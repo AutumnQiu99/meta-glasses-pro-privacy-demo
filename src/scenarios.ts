@@ -106,7 +106,7 @@ export const SCENARIOS: Scenario[] = [
         computerVision: ["park path", "trees", "bench", "single seated person"],
         policy: PolicyMode.OPT_OUT,
         explanation:
-          "GPS and computer vision identify a public park and one clearly visible person, so opt-out is the default. Their face starts unblurred and audio enabled. If they remain prominent in the glasses' field of view for 3 seconds, they will be prompted and can request that their face be blurred, their voice muted, or both.",
+          "GPS and computer vision identify a public park, so opt-out is the default. Their face starts unblurred and audio enabled. If they remain prominent in the glasses' field of view for 3 seconds, they will be prompted and can request that their face be blurred, their voice muted, or both.",
         faceSizeThreshold: 0.12,
         persistenceThresholdMs: 3000,
         bystanders: [
@@ -180,16 +180,6 @@ export const SCENARIOS: Scenario[] = [
             portrait: "/faces/guest3.jpg",
             face: { x: 52, y: 28, w: 18, h: 32 },
             faceSize: 0.21,
-            canTriggerConsent: true,
-            alwaysProtected: false,
-          },
-          {
-            id: "guest-4",
-            displayName: "Maya",
-            role: "Host",
-            portrait: "/faces/guest4.jpg",
-            face: { x: 74, y: 32, w: 18, h: 32 },
-            faceSize: 0.22,
             canTriggerConsent: true,
             alwaysProtected: false,
           },
