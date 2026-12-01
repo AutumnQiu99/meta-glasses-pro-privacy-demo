@@ -36,7 +36,7 @@ export function ScenarioIntro({ scenario, journey, chapter, onStart, onBack }: P
           <ol className="mt-3 list-inside list-decimal space-y-2 text-sm leading-relaxed text-[#b7b0a3]">
             <li>Click the recording button to start the scene; click it again to stop and review.</li>
             <li>When a consent prompt appears, choose a response or use voice input if available.</li>
-            <li>In the Marketplace scene, use “Move to car” to see privacy settings change with location.</li>
+            {/* <li>In the Marketplace scene, use “Move to car” to see privacy settings change with location.</li> */}
           </ol>
           <p className="mt-4 text-xs leading-relaxed text-[#8f887c]">
             This is a simulation using predefined images. No camera or GPS is accessed. Continue to show the scene
