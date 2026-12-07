@@ -4,7 +4,15 @@ Interactive web prototype that simulates wearing Meta AI glasses and recording i
 
 This is a **simulation**. Face blurring and audio muting are overlays on predefined images, not live camera or microphone processing.
 
-## Run locally
+## How to Run
+
+### Install dependencies
+
+Install Node.js following [the official installation guide](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
+
+### Run locally
+
+After you have cloned this repository, run the following commands:
 
 ```bash
 npm install
