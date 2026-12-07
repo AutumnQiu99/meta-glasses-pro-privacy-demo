@@ -8,7 +8,7 @@ This is a **simulation**. Face blurring and audio muting are overlays on predefi
 
 ### Install dependencies
 
-Install Node.js following [the official installation guide](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
+Install Node.js and npm following [the official installation guide](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
 
 ### Run locally
 
